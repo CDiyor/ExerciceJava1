@@ -45,16 +45,15 @@ public class Employee implements Cloneable {
     // - For age: Ensure it is between 18 and 65 (inclusive)
     // - For salary: Ensure it is greater than or equal to 0
     public void setName(String name) {
-        if (name == null || name == "") {
-            System.out.println("The name cannot be null or empty");
-        } else {
+        if (name != null && name != "") {
             this.name = name;
+        } else {
+            System.out.println("The name cannot be null or empty");
         }
-
     }
 
     public void setAge(int age) {
-        if (age <= 65 || age >= 18) {
+        if (age <= 65 && age >= 18) {
             this.age = age;
         } else {
             System.out.println("Choissisez une age en haut de 17 et en bas de 66");
@@ -63,21 +62,39 @@ public class Employee implements Cloneable {
     }
 
     public void setSalary(double salary) {
-        this.salary = salary;
+        if (salary >= 0.0) {
+            this.salary = salary;
+        } else {
+            System.out.println("Salary cannot be negative");
+        }
+
     }
+
     // Step 5: Create a public method to calculate annual salary (monthly salary *
     // 12)
     // Hint: public double calculateAnnualSalary()
+    public double calculateAnnualSalary() {
+        return (salary * 12);
+    }
 
     // Step 6: Create a public method to give a raise (percentage)
     // This method should increase the salary by the given percentage
     // Hint: public void giveRaise(double percentage)
+    public void giveRaise(double percentage) {
+        setSalary((1 + (percentage / 100)) * salary);
+    }
 
     // Step 7: Create a public method to display employee details
     // Hint: Use System.out.println() to print name, age, monthly salary, and annual
     // salary
+    public String toString() {
+        return "name: " + this.name + " Age: " + this.age + " salary: " + this.salary;
+    }
 
     // Step 8: Override the clone method to make Employee objects cloneable
     // Hint: @Override protected Object clone() throws CloneNotSupportedException
     // Return super.clone() to create a shallow copy of the object
+    public Employee clone() throws CloneNotSupportedException {
+        return (Employee) super.clone();
+    }
 }
