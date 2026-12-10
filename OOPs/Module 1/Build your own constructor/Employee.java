@@ -12,12 +12,31 @@ public class Employee implements Cloneable {
     // Hint: public Employee()
     public Employee() {
         this.name = "Unknown";
+        this.age = 18;
+        this.salary = 0.0;
     }
+
     // 2.2: Create an overloaded constructor that initializes all three variables
     // Hint: public Employee(String name, int age, double salary)
+    public Employee(String name, int age, double salary) {
+        this.name = name;
+        this.age = age;
+        this.salary = salary;
+    }
 
     // Step 3: Create public getter methods for each variable
     // Hint: Use the format: public returnType getVariableName()
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
 
     // Step 4: Create public setter methods for each variable
     // Hint: Use the format: public void setVariableName(parameter)
@@ -25,7 +44,27 @@ public class Employee implements Cloneable {
     // - For name: Ensure it is not null or empty
     // - For age: Ensure it is between 18 and 65 (inclusive)
     // - For salary: Ensure it is greater than or equal to 0
+    public void setName(String name) {
+        if (name == null || name == "") {
+            System.out.println("The name cannot be null or empty");
+        } else {
+            this.name = name;
+        }
 
+    }
+
+    public void setAge(int age) {
+        if (age <= 65 || age >= 18) {
+            this.age = age;
+        } else {
+            System.out.println("Choissisez une age en haut de 17 et en bas de 66");
+        }
+
+    }
+
+    public void setSalary(double salary) {
+        this.salary = salary;
+    }
     // Step 5: Create a public method to calculate annual salary (monthly salary *
     // 12)
     // Hint: public double calculateAnnualSalary()
